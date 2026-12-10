@@ -20,7 +20,9 @@ def generate(issue: Stock):
     def drow(text: str, size: int, fill: str, y: int, draw, x: int = None, **kwargs):
         # takes care of having to type all these defaults and variable font sizes
         font = ImageFont.truetype('media/regular.ttf', size)
-        w, _ = draw.textsize(text, font)
+        left, _, right, _ = draw.multiline_textbbox(
+            (0, 0), text, font=font, spacing=kwargs.get('spacing', 4))
+        w = right - left
         x = (template.width - w) / 2 if x is None else x
         return draw.text(xy=(x, y), font=font, text=text, fill=fill, **kwargs)
 
